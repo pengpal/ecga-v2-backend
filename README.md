@@ -1,10 +1,18 @@
+<div align="center">
+
+<img src="icon.svg" alt="" width="112">
+
 # E-CGA v2 backend
+
+The API for [E-CGA v2](https://github.com/pengpal/ecga-v2-frontend), a web app that helps nurses assess the health of older patients.
 
 `NestJS 8` `TypeScript` `TypeORM` `PostgreSQL` `Passport` `Docker`
 
-The API for [E-CGA v2](https://github.com/pengpal/ecga-v2-frontend), a web app that helps nurses assess the health of older patients. We built it in 2022 to replace the first version, which used Express and MySQL.
-
 [Frontend](https://github.com/pengpal/ecga-v2-frontend) · [Version 1](https://github.com/pengpal/ecga-backend)
+
+</div>
+
+We built it in 2022 to replace the first version, which used Express and MySQL.
 
 ## Quick start
 
