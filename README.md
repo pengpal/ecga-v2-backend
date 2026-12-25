@@ -48,3 +48,8 @@ Before starting, edit `.env`:
 ## Team
 
 [@pasaweez](https://github.com/pasaweez) and [@pengpal](https://github.com/pengpal)
+
+<br>
+
+<a href="https://github.com/pengpal#gh-light-mode-only"><img src="https://raw.githubusercontent.com/pengpal/pengpal/main/art/headers/ecga-v2-backend-light.svg" alt="Back to pengpal's profile"></a>
+<a href="https://github.com/pengpal#gh-dark-mode-only"><img src="https://raw.githubusercontent.com/pengpal/pengpal/main/art/headers/ecga-v2-backend-dark.svg" alt="Back to pengpal's profile"></a>
