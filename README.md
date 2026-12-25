@@ -1,10 +1,55 @@
 # E-CGA v2 backend
 
-REST API for [ecga-v2-frontend](https://github.com/pengpal/ecga-v2-frontend), a web app nurses use to screen the health of older patients. It replaces the Express API from 2021, [ecga-backend](https://github.com/pengpal/ecga-backend), with NestJS and TypeScript, and was written in 2022.
+`NestJS 8` `TypeScript` `TypeORM` `PostgreSQL` `Passport` `Docker`
 
-## Built with
+The API for [E-CGA v2](https://github.com/pengpal/ecga-v2-frontend), a web app that helps nurses assess the health of older patients. We built it in 2022 to replace the first version, which used Express and MySQL.
 
-NestJS 8, TypeORM, PostgreSQL and Passport with JWT. It also has a Dockerfile, a VS Code dev container and a GitHub Actions workflow that builds the image.
+[Frontend](https://github.com/pengpal/ecga-v2-frontend) · [Version 1](https://github.com/pengpal/ecga-backend)
+
+## Quick start
+
+You need Node.js 16 and PostgreSQL.
+
+```sh
+git clone https://github.com/pengpal/ecga-v2-backend.git
+cd ecga-v2-backend
+cp .env.example .env
+npm install
+npm run dev
+```
+
+Before starting, edit `.env`:
+
+- Add `SECRET` with any random text. Login tokens are signed with it, and the example file only has the unused `JWT_SECRET`.
+- Set the `DB_` values for your database.
+- Change `DB_DROP` to `false`, or every start deletes all data.
+
+## How it works
+
+A nurse has many patients, and a patient has many results. Each result is saved as one `jsonb` column, so adding an assessment doesn't need a new table:
+
+```ts
+@Entity({ name: 'result' })
+export class ResultEntity extends BaseEntity {
+  @Column({ type: 'jsonb' })
+  result: IFormResult
+
+  @ManyToOne(() => PatientEntity, (patient) => patient.result)
+  @JoinColumn()
+  patient: PatientEntity
+}
+```
+
+Passport handles login in two steps. The local strategy checks the username and password, then the JWT strategy reads the token on every other request.
+
+```
+src/
+├── auth/  user/  patient/  result/   one module each
+├── health/                           database check
+└── pkg/                              entities, guards, strategies, config
+```
+
+The repo also has a Dockerfile, a VS Code dev container and a GitHub Actions workflow that builds the image.
 
 ## Endpoints
 
@@ -23,31 +68,14 @@ All paths start with `/api`.
 
 Thunder Client requests are in `docs/thunder-tests`.
 
-## Run it
-
-Use Node 16 and a running PostgreSQL database.
-
-```sh
-cp .env.example .env
-npm install
-npm run dev
-```
-
-Before starting, edit `.env`:
-
-- Add `SECRET` with any random text. Login tokens are signed with it, and the example file only has the unused `JWT_SECRET`.
-- Set the `DB_` values for your database.
-- Change `DB_DROP` to `false`, or every start deletes all data.
-
 ## Known issues
 
 - Anyone can register, and every nurse can see every patient.
 - The API accepts requests from any website (CORS is fully open).
-- The `ADMIN_INIT_` settings are read but never used, so no admin account is created.
 
 ## Team
 
-[@pasaweez](https://github.com/pasaweez) and [@pengpal](https://github.com/pengpal)
+[@pasaweez](https://github.com/pasaweez), [@pengpal](https://github.com/pengpal)
 
 <br>
 
