@@ -1,73 +1,50 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="200" alt="Nest Logo" /></a>
-</p>
+# E-CGA v2 backend
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+REST API for [ecga-v2-frontend](https://github.com/pengpal/ecga-v2-frontend), a web app nurses use to screen the health of older patients. It replaces the Express API from 2021, [ecga-backend](https://github.com/pengpal/ecga-backend), with NestJS and TypeScript, and was written in 2022.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://coveralls.io/github/nestjs/nest?branch=master" target="_blank"><img src="https://coveralls.io/repos/github/nestjs/nest/badge.svg?branch=master#9" alt="Coverage" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Built with
 
-## Description
+NestJS 8, TypeORM, PostgreSQL and Passport with JWT. It also has a Dockerfile, a VS Code dev container and a GitHub Actions workflow that builds the image.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Endpoints
 
-## Installation
+All paths start with `/api`.
 
-```bash
-$ npm install
+| Method | Path | What it does | Login needed |
+|---|---|---|---|
+| POST | `/user` | Register a nurse | No |
+| POST | `/auth/sign-in` | Log in and get a token | No |
+| GET | `/auth/me` | Current nurse | Yes |
+| POST, GET | `/patient` | Add or list patients | Yes |
+| GET, PATCH, DELETE | `/patient/:id` | Read, edit or delete a patient | Yes |
+| POST, GET | `/result` | Save or list assessment results | Yes |
+| GET | `/result/:id` | Read one result | Yes |
+| GET | `/health` | Database health check | No |
+
+Thunder Client requests are in `docs/thunder-tests`.
+
+## Run it
+
+Use Node 16 and a running PostgreSQL database.
+
+```sh
+cp .env.example .env
+npm install
+npm run dev
 ```
 
-## Running the app
+Before starting, edit `.env`:
 
-```bash
-# development
-$ npm run start
+- Add `SECRET` with any random text. Login tokens are signed with it, and the example file only has the unused `JWT_SECRET`.
+- Set the `DB_` values for your database.
+- Change `DB_DROP` to `false`, or every start deletes all data.
 
-# watch mode
-$ npm run start:dev
+## Known issues
 
-# production mode
-$ npm run start:prod
-```
+- Anyone can register, and every nurse can see every patient.
+- The API accepts requests from any website (CORS is fully open).
+- The `ADMIN_INIT_` settings are read but never used, so no admin account is created.
 
-## Test
+## Team
 
-```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
-```
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://kamilmysliwiec.com)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](LICENSE).
+[@pasaweez](https://github.com/pasaweez) and [@pengpal](https://github.com/pengpal)
